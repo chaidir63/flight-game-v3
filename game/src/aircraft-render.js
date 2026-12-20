@@ -1,7 +1,7 @@
-export function drawAircraft(ctx,x,y,scale,plane,bank=0,gear=true,flaps=false,prop=0,smoke=false){
+export function drawAircraft(ctx,x,y,scale,plane,bank=0,gear=true,flaps=false,prop=0,smoke=false,consequence='greased'){
   ctx.save();
   ctx.translate(x,y);
-  ctx.rotate(bank*Math.PI/180*.58);
+  ctx.rotate((bank+(consequence==='nose-over'?18:0))*Math.PI/180*.58);
   ctx.scale(scale*.8,scale*.8);
   const c=plane.color,d=plane.dark;
 
@@ -17,6 +17,9 @@ export function drawAircraft(ctx,x,y,scale,plane,bank=0,gear=true,flaps=false,pr
   ctx.beginPath();ctx.moveTo(-133,-4);ctx.quadraticCurveTo(-130,-19,-106,-20);ctx.lineTo(-66,-25);ctx.quadraticCurveTo(-37,-27,3,-18);ctx.lineTo(139,-1);ctx.quadraticCurveTo(150,4,139,10);ctx.lineTo(4,23);ctx.quadraticCurveTo(-70,28,-115,18);ctx.quadraticCurveTo(-135,14,-133,-4);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-130,-4);ctx.quadraticCurveTo(-126,-17,-105,-17);ctx.lineTo(-65,-22);ctx.quadraticCurveTo(-32,-24,3,-15);ctx.lineTo(137,1);ctx.lineTo(25,9);ctx.quadraticCurveTo(-67,13,-130,5);ctx.closePath();ctx.fill();
   ctx.strokeStyle='#f0dab1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-124,10);ctx.quadraticCurveTo(-28,22,134,5);ctx.stroke();
+  ctx.strokeStyle='#6d4b3d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(31,-15);ctx.lineTo(89,-8);ctx.moveTo(52,-9);ctx.lineTo(104,-3);ctx.stroke();
+  ctx.fillStyle='#c7a16d';ctx.globalAlpha=.62;ctx.beginPath();ctx.moveTo(-6,-20);ctx.lineTo(24,-16);ctx.lineTo(20,-5);ctx.lineTo(-9,-9);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  ctx.fillStyle='#2d2723';ctx.globalAlpha=.28;ctx.beginPath();ctx.moveTo(78,4);ctx.quadraticCurveTo(111,8,134,5);ctx.lineTo(89,14);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
   ctx.strokeStyle='#303b3b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-105,-17);ctx.lineTo(-107,17);ctx.stroke();
   ctx.fillStyle='#203b45';ctx.strokeStyle='#c5d5c4';
   ctx.beginPath();ctx.moveTo(-98,-13);ctx.lineTo(-71,-19);ctx.lineTo(-69,-2);ctx.lineTo(-100,-1);ctx.closePath();ctx.fill();ctx.stroke();
@@ -39,10 +42,11 @@ export function drawAircraft(ctx,x,y,scale,plane,bank=0,gear=true,flaps=false,pr
   ctx.strokeStyle='#e5d1a9';ctx.beginPath();ctx.moveTo(-20,23);ctx.lineTo(-20,29);ctx.moveTo(32,20);ctx.lineTo(32,29);ctx.stroke();
 
   ctx.save();ctx.translate(-141,1);ctx.strokeStyle='#e9dfc766';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,7,39,0,0,Math.PI*2);ctx.stroke();
-  ctx.strokeStyle='#242b2b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-2,-37*Math.cos(prop));ctx.lineTo(2,37*Math.cos(prop));ctx.stroke();ctx.restore();
+  ctx.strokeStyle='#242b2b';ctx.lineWidth=4;ctx.beginPath();if(['bent-prop','gear-collapse','nose-over'].includes(consequence)){ctx.moveTo(-2,-34);ctx.lineTo(14,30)}else{ctx.moveTo(-2,-37*Math.cos(prop));ctx.lineTo(2,37*Math.cos(prop))}ctx.stroke();ctx.restore();
   ctx.fillStyle='#b8a36f';ctx.beginPath();ctx.ellipse(-138,1,9,6,0,0,Math.PI*2);ctx.fill();
 
-  if(gear){ctx.strokeStyle='#262729';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-71,20);ctx.lineTo(-78,57);ctx.lineTo(-57,57);ctx.moveTo(120,11);ctx.lineTo(130,38);ctx.stroke();ctx.fillStyle='#171819';for(const [wx,wy,r] of[[-69,59,8],[131,40,5]]){ctx.beginPath();ctx.arc(wx,wy,r,0,Math.PI*2);ctx.fill()}}
-  if(smoke){for(let i=0;i<6;i++){ctx.fillStyle=`rgba(224,222,209,${.28-i*.035})`;ctx.beginPath();ctx.arc(160+i*13,13+Math.sin(prop+i)*6,7+i*2.8,0,Math.PI*2);ctx.fill()}}
+  if(gear&&!['gear-collapse','nose-over'].includes(consequence)){ctx.strokeStyle='#262729';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-71,20);ctx.lineTo(-78,57);ctx.lineTo(-57,57);ctx.moveTo(120,11);ctx.lineTo(130,38);ctx.stroke();ctx.fillStyle='#171819';for(const [wx,wy,r] of[[-69,59,8],[131,40,5]]){ctx.beginPath();ctx.arc(wx,wy,r,0,Math.PI*2);ctx.fill()}}
+  if(smoke||['hard-sink','gear-collapse','nose-over','bent-prop'].includes(consequence)){for(let i=0;i<8;i++){ctx.fillStyle=`rgba(224,222,209,${.28-i*.028})`;ctx.beginPath();ctx.arc(150+i*14,13+Math.sin(prop+i)*6,7+i*2.8,0,Math.PI*2);ctx.fill()}}
+  if(['hard-sink','gear-collapse','nose-over','greased'].includes(consequence)){ctx.fillStyle='#d8b58a55';for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(84+i*12,45+Math.sin(i*2.4)*7,4+i*.8,0,Math.PI*2);ctx.fill()}}
   ctx.restore();
 }
