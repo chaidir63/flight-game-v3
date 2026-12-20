@@ -15,7 +15,7 @@ Open `game/index.html` in a modern browser or run `node serve.ts` and visit `htt
 - **R / T / Y:** spend a refit on the engine, wings, or tank seal
 - **Enter:** log a landing and prepare the next sortie
 
-Keep an eye on the seven lit gauges. The landing grade weighs sink rate, speed, centerline offset, and gear state. Storms add gusts and rain, and hard use increases heat and airframe damage.
+Keep an eye on the seven lit gauges. A smooth chase camera looks farther ahead as airspeed rises, follows bank with lag, and only shakes during storm flight or touchdown. Aileron and elevator authority scale with airspeed, with buffet as the wing approaches stall. The landing grade weighs sink rate, speed, centerline offset, and gear state. Storms add gusts and rain, and hard use increases heat and airframe damage.
 
 ## Season specification
 

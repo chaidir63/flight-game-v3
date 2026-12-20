@@ -1,6 +1,6 @@
 import{W,H}from'./config.js';import{rng}from'./random.js';import{stormVisual}from'./weather-storm.js';
 const poly=(c,pts,fill,stroke)=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.stroke()}};
-export function drawTerrain(c,scene,time,seed=1){const {shot,weather,flight}=scene,bank=flight.bank;c.save();c.translate(W/2,H*.53);c.rotate(-bank*Math.PI/180*.22);c.translate(-W/2,-H*.53);
+export function drawTerrain(c,scene,time,seed=1){const {shot,weather,flight}=scene,bank=scene.camera?.bankLag??flight.bank;c.save();c.translate(W/2,H*.53);c.rotate(-bank*Math.PI/180*.22);c.translate(-W/2,-H*.53);
 const sky=c.createLinearGradient(0,0,0,575);sky.addColorStop(0,shot==='storm'?'#5d6971':shot==='career'?'#697c80':'#526872');sky.addColorStop(.56,shot==='storm'?'#a38878':'#cc9b72');sky.addColorStop(1,'#eeb777');c.fillStyle=sky;c.fillRect(0,0,W,H);
 const sun=c.createRadialGradient(936,185,10,936,185,100);sun.addColorStop(0,'#ffe6a4cc');sun.addColorStop(1,'#ffd78900');c.fillStyle=sun;c.fillRect(820,70,250,240);c.fillStyle='#ffe0a0';c.beginPath();c.arc(936,185,24,0,7);c.fill();
 // distant Kalahari escarpment and saltpan
