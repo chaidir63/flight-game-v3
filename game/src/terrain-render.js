@@ -18,7 +18,8 @@ const tree=(x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle='#3e3d
 // broad aircraft shadow on the ochre below
 c.save();c.translate(337,514);c.rotate(-.17);c.globalAlpha=.26;c.fillStyle='#241f1a';c.beginPath();c.ellipse(0,0,69,11,0,0,7);c.fill();c.fillRect(-4,-34,8,65);c.fillRect(-51,-9,104,5);c.restore();
 // layered storm wall with rolled cloud shelves
-if(weather.front>.12){const fx=stormVisual(weather,time),storm=c.createLinearGradient(770,120,1280,390);storm.addColorStop(0,'#4d565b00');storm.addColorStop(.35,'#38454dca');storm.addColorStop(1,'#202a31f5');c.fillStyle=storm;c.beginPath();c.moveTo(760,350);c.bezierCurveTo(782,264,786,205,852,180);c.bezierCurveTo(872,112,948,155,978,124);c.bezierCurveTo(1024,84,1072,150,1113,127);c.bezierCurveTo(1184,112,1236,151,1280,137);c.lineTo(1280,390);c.closePath();c.fill();
+const fx=stormVisual(weather,time);
+if(weather.front>.12){const storm=c.createLinearGradient(770,120,1280,390);storm.addColorStop(0,'#4d565b00');storm.addColorStop(.35,'#38454dca');storm.addColorStop(1,'#202a31f5');c.fillStyle=storm;c.beginPath();c.moveTo(760,350);c.bezierCurveTo(782,264,786,205,852,180);c.bezierCurveTo(872,112,948,155,978,124);c.bezierCurveTo(1024,84,1072,150,1113,127);c.bezierCurveTo(1184,112,1236,151,1280,137);c.lineTo(1280,390);c.closePath();c.fill();
   for(let row=0;row<4;row++){c.fillStyle=`rgba(29,39,46,${.52-row*.07})`;c.beginPath();c.ellipse(930+row*92,190+row*43,178-row*12,34+row*5,-.08,0,7);c.fill()}
   c.fillStyle='#68767a99';for(let i=0;i<fx.clouds;i++){const x=810+i*37+fx.drift,y=166+(i%4)*27;c.beginPath();c.ellipse(x,y,38+(i%3)*8,19+(i%2)*5,0,0,7);c.fill()}
 }
